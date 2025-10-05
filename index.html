@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BAM 286: Applied Analytics for IT - Exam</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Style for correct/incorrect answers in modal */
+        .correct-answer { color: #16a34a; } /* green-600 */
+        .incorrect-answer { color: #dc2626; } /* red-600 */
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <div id="auth-container" class="min-h-screen bg-gray-100 flex items-center justify-center p-4">
+        <div class="w-full max-w-4xl bg-white rounded-2xl shadow-2xl overflow-hidden md:grid md:grid-cols-2">
+            <div class="hidden md:flex flex-col justify-center items-center bg-gradient-to-br from-blue-600 to-indigo-700 p-12 text-white">
+                <svg class="w-24 h-24 mb-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path></svg>
+                <h1 class="text-4xl font-bold mb-3 text-center">BAM 286 Exam</h1>
+                <p class="text-center text-indigo-100">Welcome to the Applied Analytics for IT Examination Portal.</p>
+            </div>
+
+            <div class="p-8 md:p-12 flex flex-col justify-center">
+                <div id="signin-view">
+                    <h2 class="text-3xl font-bold text-gray-800 text-center">Sign In</h2>
+                    <p class="mt-2 text-center text-sm text-gray-600">
+                        Don't have an account? <a href="#" id="show-signup" class="font-medium text-blue-600 hover:text-blue-500">Sign up</a>
+                    </p>
+                    <form id="signin-form" class="mt-8 space-y-6">
+                        <div class="rounded-md shadow-sm -space-y-px">
+                            <div>
+                                <label for="signin-email" class="sr-only">Email address</label>
+                                <input id="signin-email" name="email" type="email" autocomplete="email" required class="appearance-none rounded-none relative block w-full px-3 py-3 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-t-lg focus:outline-none focus:ring-blue-500 focus:border-blue-500 focus:z-10 sm:text-sm" placeholder="Email address">
+                            </div>
+                            <div>
+                                <label for="signin-password" class="sr-only">Password</label>
+                                <input id="signin-password" name="password" type="password" autocomplete="current-password" required class="appearance-none rounded-none relative block w-full px-3 py-3 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-b-lg focus:outline-none focus:ring-blue-500 focus:border-blue-500 focus:z-10 sm:text-sm" placeholder="Password">
+                            </div>
+                        </div>
+                        <div>
+                            <button type="submit" class="group relative w-full flex justify-center py-3 px-4 border border-transparent text-sm font-medium rounded-lg text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-all duration-300">
+                                <span class="button-text">Sign In</span>
+                                <span class="button-spinner hidden absolute inset-0 flex items-center justify-center">
+                                    <svg class="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                    </svg>
+                                </span>
+                            </button>
+                        </div>
+                        <p id="signin-error" class="text-red-500 text-sm mt-2 text-center"></p>
+                    </form>
+                </div>
+
+                <div id="signup-view" class="hidden">
+                    <h2 class="text-3xl font-bold text-gray-800 text-center">Create Account</h2>
+                    <p class="mt-2 text-center text-sm text-gray-600">
+                        Already have an account? <a href="#" id="show-signin" class="font-medium text-blue-600 hover:text-blue-500">Sign in</a>
+                    </p>
+                    <form id="signup-form" class="mt-8 space-y-6">
+                         <div class="rounded-md shadow-sm -space-y-px">
+                            <div>
+                                <label for="signup-email" class="sr-only">Email address</label>
+                                <input id="signup-email" name="email" type="email" autocomplete="email" required class="appearance-none rounded-none relative block w-full px-3 py-3 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-t-lg focus:outline-none focus:ring-blue-500 focus:border-blue-500 focus:z-10 sm:text-sm" placeholder="Email address">
+                            </div>
+                            <div>
+                                <label for="signup-password" class="sr-only">Password</label>
+                                <input id="signup-password" name="password" type="password" autocomplete="new-password" required class="appearance-none rounded-none relative block w-full px-3 py-3 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-b-lg focus:outline-none focus:ring-blue-500 focus:border-blue-500 focus:z-10 sm:text-sm" placeholder="Password">
+                            </div>
+                        </div>
+                        <div>
+                            <button type="submit" class="group relative w-full flex justify-center py-3 px-4 border border-transparent text-sm font-medium rounded-lg text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-all duration-300">
+                               <span class="button-text">Create Account</span>
+                               <span class="button-spinner hidden absolute inset-0 flex items-center justify-center">
+                                    <svg class="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                    </svg>
+                                </span>
+                            </button>
+                        </div>
+                        <p id="signup-error" class="text-red-500 text-sm mt-2 text-center"></p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="app-container" class="hidden">
+        <div class="container mx-auto p-4 sm:p-6 lg:p-8">
+            <header class="bg-white shadow-md rounded-lg p-6 mb-8 flex justify-between items-center">
+                <div>
+                    <h1 class="text-3xl font-bold text-gray-900">BAM 286: Applied Analytics for IT</h1>
+                    <p class="text-md text-gray-600 mt-1">Examination Portal</p>
+                    <p id="user-email-display" class="text-xs text-gray-500 mt-2"></p>
+                </div>
+                <button id="signout-btn" class="bg-red-500 text-white font-bold py-2 px-4 rounded-lg hover:bg-red-600 focus:outline-none focus:ring-4 focus:ring-red-300 transition duration-300">Sign Out</button>
+            </header>
+            
+            <div id="main-content">
+                </div>
+        </div>
+    </div>
+
+    <div id="results-modal" class="fixed inset-0 bg-gray-900 bg-opacity-75 flex items-center justify-center hidden z-50">
+        <div class="bg-white rounded-lg shadow-xl p-8 max-w-2xl w-full m-4">
+            <h2 class="text-3xl font-bold mb-4 text-center">Your Exam Results</h2>
+            <div id="score-display" class="text-2xl font-bold text-center mb-6"></div>
+            <div id="results-details" class="space-y-4 max-h-96 overflow-y-auto p-4 bg-gray-50 rounded-lg border"></div>
+            <div class="text-center mt-6">
+                <button id="close-modal-btn" class="bg-gray-500 text-white font-bold py-2 px-6 rounded-lg hover:bg-gray-600">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, doc, getDoc, addDoc, serverTimestamp, setLogLevel, getDocs, query } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // --- FIREBASE SETUP ---
+        const firebaseConfig = {
+            apiKey: "AIzaSyCrrv7MFx1uQAy6JVv9d8rqyHdaxsjtaAY",
+            authDomain: "bam286-exam-app.firebaseapp.com",
+            projectId: "bam286-exam-app",
+            storageBucket: "bam286-exam-app.appspot.com",
+            messagingSenderId: "543972702677",
+            appId: "1:543972702677:web:8dd2f44c860dea2580e55c"
+        };
+        const appId = 'default-app-id';
+        let app, auth, db, userId;
+        try {
+            app = initializeApp(firebaseConfig);
+            auth = getAuth(app);
+            db = getFirestore(app);
+            setLogLevel('debug');
+        } catch (e) { console.error("Error initializing Firebase:", e); }
+
+        // --- DOM ELEMENTS & APP STATE ---
+        const authContainer = document.getElementById('auth-container');
+        const appContainer = document.getElementById('app-container');
+        const mainContent = document.getElementById('main-content');
+        let currentStep = 0;
+        let examSteps;
+
+        // --- AUTHENTICATION & ROLE CHECKING ---
+        onAuthStateChanged(auth, async (user) => {
+            if (user) {
+                userId = user.uid;
+                document.getElementById('user-email-display').textContent = `User: ${user.email}`;
+                authContainer.classList.add('hidden');
+                appContainer.classList.remove('hidden');
+
+                const isAdmin = await checkAdminStatus(user.uid);
+                if (isAdmin) {
+                    displayAdminView();
+                } else {
+                    await displayStudentView(user.uid);
+                }
+            } else {
+                userId = null;
+                authContainer.classList.remove('hidden');
+                appContainer.classList.add('hidden');
+            }
+        });
+        
+        async function checkAdminStatus(uid) {
+            try {
+                const adminDocRef = doc(db, 'admins', uid);
+                const adminDocSnap = await getDoc(adminDocRef);
+                return adminDocSnap.exists() && adminDocSnap.data().isAdmin === true;
+            } catch (error) {
+                console.error("Error checking admin status:", error);
+                return false;
+            }
+        }
+
+        // --- DYNAMIC VIEW RENDERING ---
+        function displayAdminView() {
+            mainContent.innerHTML = `
+                <div class="text-center bg-white p-8 rounded-lg shadow-md">
+                    <h2 class="text-2xl font-bold text-gray-800">Admin Account Detected</h2>
+                    <p class="mt-4 text-lg">You are logged in as an administrator.</p>
+                    <a href="./admin.html" class="mt-6 inline-block bg-blue-600 text-white font-bold py-3 px-8 rounded-lg hover:bg-blue-700">
+                        Go to Admin Dashboard
+                    </a>
+                </div>
+            `;
+        }
+        
+        async function displayStudentView(uid) {
+            try {
+                const resultsRef = collection(db, `/artifacts/${appId}/users/${uid}/exam-results`);
+                const q = query(resultsRef);
+                const querySnapshot = await getDocs(q);
+
+                if (!querySnapshot.empty) {
+                    const resultData = querySnapshot.docs[0].data();
+                    mainContent.innerHTML = `
+                        <div id="completed-container" class="text-center bg-white p-8 rounded-lg shadow-md">
+                            <h2 class="text-2xl font-bold text-gray-800">Exam Already Completed</h2>
+                            <p class="mt-4 text-lg">You have already submitted this exam. Here is your score:</p>
+                            <div class="text-4xl font-bold text-blue-600 my-6">${resultData.score} / ${resultData.totalPoints}</div>
+                            <p class="text-gray-600">You cannot retake the exam.</p>
+                        </div>`;
+                } else {
+                    mainContent.innerHTML = `
+                        <main id="exam-container">
+                            <form id="exam-form" novalidate>
+                                <section id="multiple-choice" class="mb-8 exam-step"><h2 class="text-2xl font-semibold border-b-2 border-gray-300 pb-2 mb-4">Part 1: Multiple Choice (1 point each)</h2><div id="multiple-choice-questions" class="space-y-6"></div></section>
+                                <section id="identification" class="mb-8 exam-step"><h2 class="text-2xl font-semibold border-b-2 border-gray-300 pb-2 mb-4">Part 2: Identification (1 point each)</h2><div id="identification-questions" class="space-y-6"></div></section>
+                                <section id="true-false" class="mb-8 exam-step"><h2 class="text-2xl font-semibold border-b-2 border-gray-300 pb-2 mb-4">Part 3: True or False (1 point each)</h2><div id="true-false-questions" class="space-y-6"></div></section>
+                                <section id="computation" class="mb-8 exam-step"><h2 class="text-2xl font-semibold border-b-2 border-gray-300 pb-2 mb-4">Part 4: Computation (5 points each)</h2><div id="computation-questions" class="space-y-6"></div></section>
+                            </form>
+                            <div id="navigation-controls" class="flex justify-between items-center mt-8">
+                                <button id="prev-btn" class="bg-gray-500 text-white font-bold py-3 px-8 rounded-lg hover:bg-gray-600">Previous</button>
+                                <button id="next-btn" class="bg-blue-600 text-white font-bold py-3 px-8 rounded-lg hover:bg-blue-700">Next</button>
+                                <button id="submit-btn" type="submit" form="exam-form" class="bg-blue-600 text-white font-bold py-3 px-8 rounded-lg hover:bg-blue-700 hidden">Submit Exam</button>
+                            </div>
+                        </main>`;
+                    renderQuestions();
+                    initializeMultiStepForm();
+                }
+            } catch (error) {
+                console.error("Error checking for previous exam results:", error);
+                mainContent.innerHTML = `<p class="text-red-500 text-center">Error loading exam data.</p>`;
+            }
+        }
+        
+        // --- EVENT HANDLERS (delegated) ---
+        document.body.addEventListener('click', async (e) => {
+            if (e.target.closest('#show-signup')) { e.preventDefault(); document.getElementById('signin-view').classList.add('hidden'); document.getElementById('signup-view').classList.remove('hidden'); }
+            if (e.target.closest('#show-signin')) { e.preventDefault(); document.getElementById('signup-view').classList.add('hidden'); document.getElementById('signin-view').classList.remove('hidden'); }
+            if (e.target.closest('#signout-btn')) { await signOut(auth).catch(err => console.error("Signout error:", err)); }
+            if (e.target.closest('#close-modal-btn')) { document.getElementById('results-modal').classList.add('hidden'); }
+            if (e.target.closest('#prev-btn')) { if (currentStep > 0) { currentStep--; showStep(currentStep); } }
+            if (e.target.closest('#next-btn')) { if (validateStep(currentStep)) { if (currentStep < examSteps.length - 1) { currentStep++; showStep(currentStep); } } }
+        });
+
+        document.body.addEventListener('submit', async (e) => {
+            if (e.target.id === 'signup-form' || e.target.id === 'signin-form') {
+                e.preventDefault();
+                const form = e.target;
+                const isSignup = form.id === 'signup-form';
+                const button = form.querySelector('button[type="submit"]');
+                const errorEl = form.querySelector(isSignup ? '#signup-error' : '#signin-error');
+                toggleButtonLoading(button, true);
+                try {
+                    const authFn = isSignup ? createUserWithEmailAndPassword : signInWithEmailAndPassword;
+                    await authFn(auth, form.email.value, form.password.value);
+                    errorEl.textContent = '';
+                } catch (error) { errorEl.textContent = error.message; } 
+                finally { toggleButtonLoading(button, false); }
+            }
+            if (e.target.id === 'exam-form') {
+                e.preventDefault();
+                for (let i = 0; i < examSteps.length; i++) {
+                    if (!validateStep(i)) { currentStep = i; showStep(i); return; }
+                }
+                const submitBtn = document.getElementById('submit-btn');
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Submitting...';
+                const results = calculateScore();
+                await saveResults(results);
+                displayResults(results);
+                await displayStudentView(userId);
+            }
+        });
+
+        // --- HELPER FUNCTIONS ---
+        const examData = { multipleChoice: [{ question: "1. Data analysis is important because it helps in:", options: ["Gathering data", "Organizing data", "Deriving insights", "All of the above"], answer: "All of the above" },{ question: "2. Which of the following is not a type of data trend?", options: ["Linear trend", "Exponential trend", "Periodic trend", "Random trend"], answer: "Random trend" },{ question: "3. Outliers in a dataset are:", options: [ "Data points that are within the expected range", "Data points that significantly deviate from the expected pattern", "Data points that are missing or incomplete", "Data points that are duplicated" ], answer: "Data points that significantly deviate from the expected pattern" },{ question: "4. The process of organizing data into distinct categories or groups based on certain criteria is called:", options: ["Data visualization", "Data gathering", "Data classification", "Data interpretation"], answer: "Data classification" },{ question: "5. Which of the following is a statistical method used to identify outliers?", options: ["Scatter plot", "Z-score", "Box plot", "Histogram"], answer: "Z-score" },{ question: "6. Which type of trend involves regular patterns that repeat over a fixed period?", options: ["Linear trend", "Exponential trend", "Periodic trend", "Cyclic trend"], answer: "Periodic trend" },{ question: "7. The mean is a measure of:", options: ["Variability in the data", "Central tendency of the data", "Association between variables", "Spread of the data"], answer: "Central tendency of the data" },{ question: "8. A collection of visualizations and data displayed in one place to help with analyzing and presenting data is called:", options: ["Infographic", "Table", "Dashboard", "Chart"], answer: "Dashboard" },{ question: "9. Which method can be used to identify outliers graphically?", options: ["Z-scores", "Scatter plots", "Tukey's fences", "Modified z-scores"], answer: "Scatter plots" },{ question: "10. Which sampling technique involves dividing the population into distinct subgroups and selecting samples from each subgroup?", options: ["Random sampling", "Stratified sampling", "Cluster sampling", "Systematic sampling"], answer: "Stratified sampling" },{ question: "11. Sampling error refers to:", options: ["Discrepancies between sample and population characteristics", "Mistakes made during data collection", "Incomplete or missing data in the sample", "Errors in data analysis"], answer: "Discrepancies between sample and population characteristics" },{ question: "12. Which type of bias occurs when certain individuals or elements are systematically included or excluded in the sample?", options: ["Selection bias", "Non-response bias", "Coverage bias", "Population-specific error"], answer: "Selection bias" },{ question: "13. The process of using sample data to estimate population parameters is called:", options: ["Sampling", "Data collection", "Estimation", "Data analysis"], answer: "Estimation" },{ question: "14. What is the formula for calculating sample size in an unknown population with a desired confidence level?", options: ["n = (Z^2 * P * (1 - P)) / e^2", "n = {[z^2 * P * (1 - P)] / e^2} / 1 + {[z^2 * P * (1 - P)] / e^2 * N]", "n = Z * (Standard deviation / Sample size)", "n = Point estimate ± (Z * (Standard deviation / Sample size))"], answer: "n = (Z^2 * P * (1 - P)) / e^2" },{ question: "15. Which point estimation method is used to estimate the population mean?", options: ["Sample mean", "Sample proportion", "Sample standard deviation", "Sample variance"], answer: "Sample mean" },{ question: "16. Which approach to business analysis involves examining historical data to identify patterns and trends?", options: ["Descriptive analysis", "Diagnostic analysis", "Predictive analysis", "Prescriptive analysis"], answer: "Descriptive analysis" },{ question: "17. What is the confidence level associated with a z-score of 1.96?", options: ["80%", "85%", "90%", "95%"], answer: "95%" },{ question: "18. The margin of error represents:", options: ["The acceptable level of variation in the estimates", "The standard deviation of the sample", "The range of the confidence interval", "The difference between the sample mean and population mean"], answer: "The acceptable level of variation in the estimates" },{ question: "19. Which type of sampling involves selecting every nth element from the population after a random starting point?", options: ["Random sampling", "Stratified sampling", "Cluster sampling", "Systematic sampling"], answer: "Systematic sampling" },{ question: "20. Which technique is used to evaluate the significance of relationships or differences between variables?", options: ["Descriptive statistics", "Probability theory", "Hypothesis testing", "Regression analysis"], answer: "Hypothesis testing" }], identification: [{ question: "1. A research study aims to examine the impact of a new teaching method on student performance in mathematics. What is the name of the method employed to select a sample of students for the study without specific criteria of the sample?", answer: "Random Sampling" },{ question: "2. A marketing team wants to understand the preferences of different age groups for a new product. They divide the population into three age categories: 18-25, 26-40, and 41-55. What sampling technique are they using?", answer: "Stratified Sampling" },{ question: "3. A survey is conducted to collect data on customer satisfaction with a particular product. The survey includes a representative sample of customers from various geographic locations. What type of sampling is being used in this scenario?", answer: "Stratified Sampling" },{ question: "4. It is the process of counting and recording the occurrences or frequencies of specific events or characteristics within a dataset.", answer: "Tallying" },{ question: "5. A data analyst wants to understand the distribution of household income in a particular region. They create a table displaying the frequency of income ranges such as $20,000-$40,000, $40,001-$60,000, and so on. What type of data analysis technique is being used?", answer: "Frequency Distribution" },{ question: "6. A team wants to estimate the average height of students in a school. They select a group of students and measure their heights. What process are they engaged in?", answer: "Estimation" },{ question: "7. A government agency wants to estimate the unemployment rate in a country. They collect data from a representative sample of households and calculate the percentage of unemployed individuals. What is this process called?", answer: "Estimation" },{ question: "8. A statistician wants to determine the range of values within which a population parameter is likely to fall with a certain level of confidence. What statistical tool do they use?", answer: "Confidence Interval" },{ question: "9. A survey is conducted, and some individuals chosen for the sample refuse to participate. How might this non-response affect the representativeness of the sample?", answer: "Non-response bias" },{ question: "10. It is a research method that involves an in-depth examination of a particular individual or group.", answer: "Case Study" }], trueFalse: [{ question: "1. A linear trend shows a constant increase or decrease over time.", answer: "True" },{ question: "2. Outliers in a dataset can significantly affect the accuracy of statistical analyses.", answer: "True" },{ question: "3. Data visualization refers to the visual depiction and presentation of data using elements like charts, graphs, and maps.", answer: "True" },{ question: "4. Systematic sampling is a sampling technique where each individual in the population has an equal chance of being selected for the sample.", answer: "False" },{ question: "5. Sampling error refers to the discrepancies or differences between the characteristics and estimates obtained from a sample and the true characteristics and parameters of the population.", answer: "True" },{ question: "6. Random sampling is a sampling technique where the population is divided into distinct subgroups or strata, and samples are selected from each stratum.", answer: "False" },{ question: "7. Primary data collection involves obtaining original data from the source or through direct engagement with respondents.", answer: "True" },{ question: "8. Tallying is the process of counting and recording the frequencies of specific events or characteristics within a dataset.", answer: "True" },{ question: "9. Confidence intervals provide a range of values within which the population parameter is expected to lie.", answer: "True" },{ question: "10. Sampling size refers to the number of individuals or elements included in a sample from a population.", answer: "True" }], computation: [{ question: ` <p class="mb-2">A market research firm wants to conduct a survey to estimate customer satisfaction levels. They want to determine the optimal sample size needed to achieve a 99% confidence level (Z-score = 2.58), have a 50% or 0.5 standard deviation, and maintain a 5% or 0.05 margin of error.</p> <p class="font-semibold">1. (5 points) Compute for the sample size when the population is unknown.</p> `, answer: "666" },{ question: ` <p class="mb-2">Using the same scenario (99% confidence, 0.5 standard deviation, 5% margin of error):</p> <p class="font-semibold">2. (5 points) Compute for the sample size when the population is 425.</p> `, answer: "260" }]};
+
+        function toggleButtonLoading(button, isLoading) {
+            const buttonText = button.querySelector('.button-text');
+            const buttonSpinner = button.querySelector('.button-spinner');
+            if (isLoading) {
+                button.disabled = true;
+                buttonText.classList.add('invisible');
+                buttonSpinner.classList.remove('hidden');
+            } else {
+                button.disabled = false;
+                buttonText.classList.remove('invisible');
+                buttonSpinner.classList.add('hidden');
+            }
+        }
+        function initializeMultiStepForm() {
+            examSteps = document.querySelectorAll('.exam-step');
+            currentStep = 0;
+            showStep(currentStep);
+        }
+        function showStep(stepIndex) {
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            const submitBtn = document.getElementById('submit-btn');
+            examSteps.forEach((step, index) => {
+                step.classList.toggle('hidden', index !== stepIndex);
+            });
+            prevBtn.classList.toggle('hidden', stepIndex === 0);
+            nextBtn.classList.toggle('hidden', stepIndex === examSteps.length - 1);
+            submitBtn.classList.toggle('hidden', stepIndex !== examSteps.length - 1);
+        }
+        function validateStep(stepIndex) {
+            const currentStepEl = examSteps[stepIndex];
+            const inputs = currentStepEl.querySelectorAll('input[required]');
+            let allValid = true;
+            for (const input of inputs) {
+                if (!input.checkValidity()) {
+                    input.reportValidity();
+                    allValid = false;
+                    break;
+                }
+            }
+            return allValid;
+        }
+        function renderQuestions() {
+            const mcContainer = document.getElementById('multiple-choice-questions');
+            mcContainer.innerHTML = '';
+            examData.multipleChoice.forEach((q, index) => {
+                const questionEl = document.createElement('div');
+                questionEl.className = 'bg-white p-6 rounded-lg shadow';
+                let optionsHtml = q.options.map(opt => `<label class="flex items-center mt-3 p-2 rounded-md hover:bg-gray-100 transition-colors"><input type="radio" name="mc${index}" value="${opt}" class="mr-3 h-5 w-5 text-blue-600 focus:ring-blue-500 border-gray-300" required><span>${opt}</span></label>`).join('');
+                questionEl.innerHTML = `<p class="font-medium">${q.question}</p><div class="mt-2">${optionsHtml}</div>`;
+                mcContainer.appendChild(questionEl);
+            });
+            const idContainer = document.getElementById('identification-questions');
+            idContainer.innerHTML = '';
+            examData.identification.forEach((q, index) => {
+                const questionEl = document.createElement('div');
+                questionEl.className = 'bg-white p-6 rounded-lg shadow';
+                questionEl.innerHTML = `<label for="id${index}" class="block font-medium mb-2">${q.question}</label><input type="text" id="id${index}" name="id${index}" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" required>`;
+                idContainer.appendChild(questionEl);
+            });
+            const tfContainer = document.getElementById('true-false-questions');
+            tfContainer.innerHTML = '';
+            examData.trueFalse.forEach((q, index) => {
+                const questionEl = document.createElement('div');
+                questionEl.className = 'bg-white p-6 rounded-lg shadow';
+                questionEl.innerHTML = `<p class="font-medium mb-2">${q.question}</p><div class="flex items-center space-x-4"><label class="flex items-center p-2 rounded-md hover:bg-gray-100 transition-colors"><input type="radio" name="tf${index}" value="True" class="mr-2 h-5 w-5 text-blue-600 focus:ring-blue-500 border-gray-300" required> True</label><label class="flex items-center p-2 rounded-md hover:bg-gray-100 transition-colors"><input type="radio" name="tf${index}" value="False" class="mr-2 h-5 w-5 text-blue-600 focus:ring-blue-500 border-gray-300" required> False</label></div>`;
+                tfContainer.appendChild(questionEl);
+            });
+            const compContainer = document.getElementById('computation-questions');
+            compContainer.innerHTML = '';
+            examData.computation.forEach((q, index) => {
+                const questionEl = document.createElement('div');
+                questionEl.className = 'bg-white p-6 rounded-lg shadow';
+                questionEl.innerHTML = `<div class="prose max-w-none">${q.question}</div><label for="comp${index}" class="block font-medium mt-4 mb-2">Your Answer:</label><input type="number" id="comp${index}" name="comp${index}" class="w-full md:w-1-2 px-4 py-2 border border-gray-300 rounded-lg" required>`;
+                compContainer.appendChild(questionEl);
+            });
+        }
+        function calculateScore() {
+            const form = document.getElementById('exam-form');
+            const formData = new FormData(form);
+            let score = 0;
+            const answers = [];
+            const totalPoints = 50;
+            examData.multipleChoice.forEach((q, i) => { const userAnswer = formData.get(`mc${i}`); const isCorrect = userAnswer === q.answer; if (isCorrect) score += 1; answers.push({ type: 'Multiple Choice', question: q.question, userAnswer, correctAnswer: q.answer, isCorrect }); });
+            examData.identification.forEach((q, i) => { const userAnswer = formData.get(`id${i}`)?.trim(); const isCorrect = userAnswer?.toLowerCase() === q.answer.toLowerCase(); if (isCorrect) score += 1; answers.push({ type: 'Identification', question: q.question, userAnswer, correctAnswer: q.answer, isCorrect }); });
+            examData.trueFalse.forEach((q, i) => { const userAnswer = formData.get(`tf${i}`); const isCorrect = userAnswer === q.answer; if (isCorrect) score += 1; answers.push({ type: 'True/False', question: q.question, userAnswer, correctAnswer: q.answer, isCorrect }); });
+            examData.computation.forEach((q, i) => { const userAnswer = formData.get(`comp${i}`); const isCorrect = userAnswer === q.answer; if (isCorrect) score += 5; answers.push({ type: 'Computation', question: q.question, userAnswer, correctAnswer: q.answer, isCorrect, points: 5 }); });
+            return { score, answers, totalPoints };
+        }
+        async function saveResults(results) {
+            if (!db || !userId) return;
+            const userEmail = auth.currentUser.email;
+             try {
+                await addDoc(collection(db, `/artifacts/${appId}/users/${userId}/exam-results`), { 
+                    ...results,
+                    userId: userId, 
+                    userEmail: userEmail,
+                    timestamp: serverTimestamp() 
+                });
+                
+                await addDoc(collection(db, `/artifacts/${appId}/public/data/exam-submissions`), {
+                    userId: userId,
+                    userEmail: userEmail,
+                    score: results.score,
+                    totalPoints: results.totalPoints,
+                    percentage: (results.score / results.totalPoints) * 100,
+                    timestamp: serverTimestamp()
+                });
+            } catch (e) { console.error("Error adding document: ", e); }
+        }
+        function displayResults(results) {
+            const modal = document.getElementById('results-modal');
+            document.getElementById('score-display').innerHTML = `You scored <span class="text-blue-600">${results.score}</span> out of <span class="text-blue-600">${results.totalPoints}</span> points.`;
+            document.getElementById('results-details').innerHTML = results.answers.map(a => `<div class="p-3 rounded-md ${a.isCorrect ? 'bg-green-100' : 'bg-red-100'}"><p class="font-semibold">${a.question.replace(/<\/?p[^>]*>/g, '')}</p><p>Your answer: <span class="${a.isCorrect ? 'correct-answer font-bold' : 'incorrect-answer font-bold'}">${a.userAnswer || 'Not answered'}</span></p>${!a.isCorrect ? `<p>Correct answer: <span class="font-bold">${a.correctAnswer}</span></p>` : ''}</div>`).join('');
+            modal.classList.remove('hidden');
+        }
+
+    </script>
+</body>
+</html>
